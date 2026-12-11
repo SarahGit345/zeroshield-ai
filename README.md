@@ -2,6 +2,12 @@
 
 ZeroShield AI is a research prototype for behavior-based network-flow anomaly detection and evidence-grounded SOC triage. It combines the existing benign-only Deep SVDD detector with feature perturbation explanations, MITRE ATT&CK context retrieval, optional LLM reasoning, rule-based verification, and a simulated contextual response policy. It is not a production security control.
 
+## Demo video
+
+[Watch the dashboard demo (MP4, 641 MB, recorded 2026-11-17)](https://github.com/SarahGit345/zeroshield-ai/releases/download/demo-video-2026-11-17/zeroshield-demo-2026-11-17.mp4) · [release page](https://github.com/SarahGit345/zeroshield-ai/releases/tag/demo-video-2026-11-17)
+
+The recording shows the research prototype's dashboard. All response actions in it are simulated; no real network or host action is executed.
+
 ## Current implementation
 
 The repository contains the original training/evaluation and XAI code, a FastAPI/React demo, MITRE retrieval assets, verification code, and contextual response experimentation. Stages 1–7 are present. The dashboard and simulated action/feedback workflow also contain parts of Stages 8–10; their limits are listed below. See [docs/project-overview.md](docs/project-overview.md), [docs/methodology.md](docs/methodology.md), and [README_FOR_STAGES_8_10.md](README_FOR_STAGES_8_10.md). To reproduce the Stage 10 evaluation (replay streams, policy comparison, local-LLM verification), see [README_STAGE10.md](README_STAGE10.md).
