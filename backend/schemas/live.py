@@ -10,3 +10,5 @@ class LiveStepRequest(BaseModel):
     # "template" keeps replay fast and reproducible; "configured" uses the configured LLM provider (slow on CPU).
     report: Literal["template", "configured"] = "template"
     count: int = 1
+    # Amendment 16: add the simulated ATT&CK-linked mitigation playbook to each result (off by default).
+    mitigation: bool = False

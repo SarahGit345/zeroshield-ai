@@ -55,8 +55,8 @@ class LiveApiTests(unittest.TestCase):
         main.services["live_bandit"] = BanditService(Path(self.tmp.name) / "live.sqlite3", seed=3)
         self.calls = []
 
-        def fake_analyze(features, label=None, *, bandit=None, reasoner=None, attack_mode="default"):
-            self.calls.append({"features": features, "label": label, "attack_mode": attack_mode})
+        def fake_analyze(features, label=None, *, bandit=None, reasoner=None, attack_mode="default", mitigation=None):
+            self.calls.append({"features": features, "label": label, "attack_mode": attack_mode, "mitigation": mitigation})
             alert = {"alert_id": f"a{len(self.calls)}", "anomaly_score": .2, "threshold": .1, "detected": True,
                      "verification_result": "VERIFIED", "verification_confidence": 1., "xai_evidence": [{"contribution": .04}],
                      "retrieved_techniques": []}
@@ -76,6 +76,11 @@ class LiveApiTests(unittest.TestCase):
         self.assertEqual(self.calls[0]["attack_mode"], "gated")
         self.assertEqual([x["ground_truth"]["family"] for x in r["results"]], ["DDoS", "Benign"])
         self.assertIsNone(r["results"][0]["simulated_feedback"])   # learning off by default
+        self.assertEqual([c["mitigation"] for c in self.calls], [False, False])   # playbook off by default (amendment 16)
+
+    def test_mitigation_option_is_passed_through(self):
+        self.local.post("/api/live/next", json={"count": 1, "mitigation": True})
+        self.assertIs(self.calls[0]["mitigation"], True)
 
     def test_learning_applies_label_after_the_action(self):
         r = self.local.post("/api/live/next", json={"count": 1, "learn": True}).json()["results"][0]

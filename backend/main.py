@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import uuid
 import subprocess
 import sys
@@ -88,8 +89,26 @@ def retrieve_context(result: dict, attack_mode: str = "default") -> dict:
     return mapping
 
 
+def mitigation_enabled() -> bool:
+    """Amendment 16 playbook: off unless ZEROSHIELD_MITIGATION_PLAYBOOK=1."""
+    return os.getenv("ZEROSHIELD_MITIGATION_PLAYBOOK", "0").strip() == "1"
+
+
+def mitigation_playbook(result: dict, mapping: dict, bandit_record: dict) -> dict:
+    """Simulated ATT&CK-linked steps for the action already chosen. Reads no label; changes no ledger record."""
+    from services import mitigation_service as ms
+    try:
+        if "attack_mitigations" not in services:
+            services["attack_mitigations"] = ms.load_attack_mitigations()
+        return ms.build_playbook(result, mapping, bandit_record, services["attack_mitigations"])
+    except (OSError, ValueError) as exc:
+        logging.exception("Mitigation playbook unavailable")
+        return {"playbook_version": ms.PLAYBOOK_VERSION, "status": "UNAVAILABLE", "simulated": True,
+                "steps": [], "reference_mitigations": [], "message": f"Mitigation playbook unavailable: {exc}"}
+
+
 def analyze(features: dict[str, float], label: str | None = None, *, bandit=None, reasoner=None,
-            attack_mode: str = "default"):
+            attack_mode: str = "default", mitigation: bool | None = None):
     d = services["detector"]
     bandit = bandit or services["bandit"]
     reasoner = reasoner or reason
@@ -129,6 +148,8 @@ def analyze(features: dict[str, float], label: str | None = None, *, bandit=None
                              "observed_outcome": None, "reward": None, "policy_update_status": "NOT_ELIGIBLE"}
         result.update(alert_id=alert_id, attack_family=label, mitre=mapping, reasoning=reasoning,
                       verification=verification, bandit=bandit_record)
+        if mitigation is True or (mitigation is None and mitigation_enabled()):
+            result["mitigation"] = mitigation_playbook(result, mapping, bandit_record)
         return result
     except HTTPException:
         raise
@@ -273,7 +294,8 @@ def live_next(payload: LiveStepRequest):
     for _ in range(count):
         index, features, truth = live.next()
         # The label is never passed to the pipeline; it is attached only after the decision below.
-        result = analyze(features, None, bandit=services["live_bandit"], reasoner=reasoner, attack_mode=payload.attack_mode)
+        result = analyze(features, None, bandit=services["live_bandit"], reasoner=reasoner, attack_mode=payload.attack_mode,
+                         mitigation=payload.mitigation)
         is_attack = truth["family"] != "Benign"
         feedback = None
         record = result.get("bandit") or {}
