@@ -266,3 +266,46 @@ Post hoc; written and committed before any code, tuning or test-stream build. Mo
 **One-time test.** S10c: share 0.10, seed 5, minimum 300 attacks, built from the original snapshot after the freeze, excluding S58, S10, S30 and the original-snapshot S10b; evaluated once. Methods reported: TF-IDF only; TF-IDF + v2; guarded mapping (g1); gated guarded mapping. Metrics as amendment 12, plus the share of each attack family's alerts that lose all context because of the gate.
 
 **Success rule.** Gated minus guarded mapping (g1) on the primary score above 0 with the 95% stratified paired-bootstrap interval (2,000 resamples, seed 20261115) entirely above 0. Reported whatever the outcome. The gate stays off by default; `backend/main.py` is unchanged.
+
+## Amendment 16 (2026-12-16): ATT&CK-linked mitigation playbook and action allowlist
+
+Post hoc design; written and committed before any playbook code, before the evaluation stream is built and before any alert is looked at. Everything stays simulated: no real network or host action is executed.
+
+**Why.** The policy chooses one of four abstract actions and every containment shows the same fixed text ("Simulated network-flow containment"). Nothing says what would be done for a flood versus a brute-force attack, and no list limits what could be done.
+
+**Data.** The official MITRE ATT&CK Enterprise STIX bundle, version 20.1 (collection modified 2026-11-05), `mitre-attack/attack-stix-data`, file `enterprise-attack/enterprise-attack.json`, SHA-256 `539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5`. `mitigates` relationships between live (not revoked, not deprecated) mitigations and techniques are extracted into `backend/data/attack_mitigations.json` with that version and hash. All 706 technique IDs of `LLM/data/mitre_enterprise_techniques.json` are in this bundle. Lookups use the exact ID; a sub-technique with no own `mitigates` link falls back to its parent.
+
+**Method (rules fixed now; no tuning on any stream).**
+1. Input: the technique IDs in the alert's ATT&CK context (whatever retrieval mode produced it) and the action chosen by the existing policy or safety fallback. Never the dataset label.
+2. For every technique: the ATT&CK mitigations linked to it are listed as reference (ID, name). These are ATT&CK's general mitigations, not actions.
+3. Concrete steps come only from a fixed allowlist of simulated network actions. Each entry names the ATT&CK mitigation it implements, whether it is reversible, its time limit and whether it may run without approval:
+
+| action | implements | reversible | time limit | without approval |
+|---|---|---|---|---|
+| `RATE_LIMIT_SOURCE` | M1037 Filter Network Traffic | yes | 15 min | yes |
+| `BLOCK_SOURCE_TEMPORARY` | M1037 Filter Network Traffic | yes | 15 min | no |
+| `IPS_BLOCK_SCAN_SOURCE` | M1031 Network Intrusion Prevention | yes | 30 min | yes |
+| `QUARANTINE_DEVICE_SEGMENT` | M1030 Network Segmentation | yes | 60 min | no |
+| `ENABLE_ARP_DHCP_INSPECTION` | M1031 Network Intrusion Prevention | yes | 60 min | no |
+| `LOCK_TARGET_ACCOUNT_TEMPORARY` | M1036 Account Use Policies | yes | 30 min | no |
+| `FORCE_CREDENTIAL_RESET` | M1027 Password Policies | no | none | no |
+| `OPEN_MFA_REVIEW_TICKET` | M1032 Multi-factor Authentication | ticket | none | no |
+| `WAF_VIRTUAL_PATCH_RULE` | M1050 Exploit Protection | yes | 24 h | no |
+| `OPEN_PATCH_TICKET` | M1051 Update Software | ticket | none | no |
+| `CAPTURE_PCAP_FOR_REVIEW` | evidence only (no mitigation) | yes | 15 min | yes |
+| `ADD_SOURCE_TO_WATCHLIST` | evidence only (no mitigation) | yes | 24 h | yes |
+
+4. Technique to candidate steps (parent ID): T1498, T1499: rate limit, temporary block. T1046: IPS block, quarantine. T1595, T1590, T1584, T1018: watchlist only (ATT&CK lists only M1056 Pre-compromise, or nothing, for these). T1110: account lock, credential reset, MFA ticket. T1557: ARP/DHCP inspection, quarantine. T1190: WAF rule, patch ticket, packet capture. Any other technique: reference mitigations only, no step.
+5. **Consistency gate.** A non-evidence step is kept only if its mitigation ID is linked in ATT&CK v20.1 to that exact technique (after the sub-technique fallback). A step that fails is dropped and counted.
+6. **Action gate.** Not detected: nothing. `MONITOR_ONLY`: no step. `HUMAN_REVIEW` (including the unverified safety fallback): steps shown as recommendations, nothing executed. `CONFIRM_TO_ACT`: evidence steps simulated, all others pending approval. `AUTO_REMEDIATE`: steps that are reversible and allowed without approval are simulated with an expiry; all others pending approval. Any step not on the allowlist, or with a longer time limit than its entry, is rejected.
+7. The flow rows carry no addresses or account names, so step targets are descriptions ("source of this flow"), not real identifiers.
+
+**Defaults.** Off. `/api/analyze` adds it only when `ZEROSHIELD_MITIGATION_PLAYBOOK=1`; the live monitor only when its request asks for it. The ledger, the policy, its context and the rewards are unchanged; playbook steps are not stored in the ledger.
+
+**One-time descriptive evaluation.** A fresh stream S10d: `python build_replay_stream.py --seed 6 --attack-share 0.1 --min-attacks 300 --chunk-rows 200000`, excluding S58, S10, S30, S10b (seed 4) and S10c (seed 5), from the original snapshot; SHA-256 recorded in `docs/stage10-streams.md`. Evaluated once on its flagged alerts with two context modes: TF-IDF only (the live default) and the frozen gated guarded mapping (amendment 15). The playbook is evaluated as if containment were chosen (all candidate steps listed), since which steps run depends on the policy. Reported per family (Wilson 95% intervals):
+- attack alerts with at least one concrete (non-evidence) step attached to a relevant technique (relevance as amendment 6);
+- attack alerts whose concrete steps are all attached to irrelevant techniques;
+- alerts with reference mitigations only, and with nothing;
+- benign flagged alerts with any concrete step (disruption if approved) and with a step allowed without approval (would run under `AUTO_REMEDIATE`);
+- steps dropped by the consistency gate, and the most frequent steps per family.
+No success rule: nothing is selected from these numbers and the default stays off. Effectiveness of the steps cannot be measured here, because nothing is executed.
