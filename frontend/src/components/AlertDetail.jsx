@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, CheckCircle2, Fingerprint, Gauge, ShieldCheck, Target, XCircle, Scale } from 'lucide-react';
+import { Bot, CheckCircle2, Fingerprint, Gauge, ShieldCheck, Target, XCircle, Scale, Wrench } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ACTION_COLORS, ACTION_LABELS, fmt } from '../api';
 
@@ -7,6 +7,10 @@ const REPORT_FIELDS = [
   ['Incident summary', 'incident_summary'], ['Evidence', 'evidence'], ['ATT&CK context', 'attack_context'],
   ['Interpretation', 'interpretation'], ['Recommended analyst action', 'recommended_action'], ['Limitations', 'limitations'],
 ];
+
+const STEP_STATUS = {
+  SIMULATED_EXECUTED: 'simulated (expires)', PENDING_APPROVAL: 'needs approval', RECOMMENDED_NOT_EXECUTED: 'recommended only',
+};
 
 function Section({ icon: Icon, tone, title, sub, children, step }) {
   return (
@@ -25,7 +29,7 @@ export default function AlertDetail({ item }) {
   if (!item) {
     return <div className="panel empty-detail"><Gauge size={26} /><b>Select a flow</b><span>Click any row in the feed to see how each stage of the pipeline handled it.</span></div>;
   }
-  const { anomaly_score: score, threshold, detected, top_features: feats = [], mitre = {}, reasoning = {}, verification = {}, bandit = {}, ground_truth: truth, simulated_feedback: fb } = item;
+  const { anomaly_score: score, threshold, detected, top_features: feats = [], mitre = {}, reasoning = {}, verification = {}, bandit = {}, mitigation, ground_truth: truth, simulated_feedback: fb } = item;
   const ratio = score / threshold;
   const bars = feats.map(f => ({ name: f.feature, value: f.contribution }));
   const checks = verification.checks || [];
@@ -96,6 +100,23 @@ export default function AlertDetail({ item }) {
         </tbody></table>}
         <p className="simulation-label">SIMULATED — no real network action is executed. Status: {bandit.simulated_execution_status}</p>
       </Section>
+
+      {mitigation && <Section icon={Wrench} tone="amber" title="7 · Mitigation playbook (simulated)" sub={`${mitigation.playbook_version || ''} · ATT&CK ${mitigation.attack_version || '—'} · ${mitigation.status}`} step="MITIGATE">
+        <p className="muted-line">{mitigation.message}</p>
+        {mitigation.steps?.length > 0 && <table className="mini-table"><thead><tr><th>STEP</th><th>FOR</th><th>ATT&amp;CK MITIGATION</th><th>LIMIT</th><th>STATUS</th></tr></thead><tbody>
+          {mitigation.steps.map(s => <tr key={s.action} title={s.description}>
+            <td>{s.action.replaceAll('_', ' ').toLowerCase()}</td><td>{s.technique_id}</td>
+            <td>{s.mitigation ? `${s.mitigation} ${s.mitigation_name || ''}` : 'evidence only'}</td>
+            <td>{s.minutes ? `${s.minutes} min` : s.reversible === false ? 'irreversible' : '—'}</td>
+            <td className={`mit-${s.status}`}>{STEP_STATUS[s.status] || s.status}</td>
+          </tr>)}
+        </tbody></table>}
+        {mitigation.reference_mitigations?.length > 0 && <div className="tech-list">{mitigation.reference_mitigations.map(r => (
+          <div className="tech-row" key={r.technique_id}><b>{r.technique_id}</b>
+            <span>{r.mitigations.length ? r.mitigations.map(m => `${m.id} ${m.name}`).join(' · ') : 'ATT&CK lists no mitigation'}</span></div>))}</div>}
+        {mitigation.dropped_steps?.length > 0 && <p className="score-caption">Dropped by the consistency gate: {mitigation.dropped_steps.map(d => `${d.action} (${d.technique_id})`).join(', ')}.</p>}
+        <p className="simulation-label">SIMULATED — no real network or host action is executed. {mitigation.target_note}</p>
+      </Section>}
 
       {truth && <section className={`panel truth-panel ${correct ? 'right' : 'wrong'}`}>
         <div><small>DATASET LABEL · revealed after the decision</small><b>{truth.label}</b><span>{truth.family}{truth.is_attack ? ' · attack' : ' · benign'}</span></div>

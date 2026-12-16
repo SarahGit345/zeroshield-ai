@@ -101,3 +101,8 @@
 @media (max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.family-bars,.report-grid,.check-grid{grid-template-columns:1fr}}
 
 .live .chart-wrap,.evaluation .chart-wrap,.detail-stack .chart-wrap{height:auto}
+
+/* Amendment 16 mitigation playbook step status */
+.mit-SIMULATED_EXECUTED { color: #35c5b2; }
+.mit-PENDING_APPROVAL { color: #f4be70; }
+.mit-RECOMMENDED_NOT_EXECUTED { color: #9fb0c4; }

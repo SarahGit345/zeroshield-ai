@@ -54,6 +54,7 @@ export default function LiveMonitor() {
   const [speed, setSpeed] = useState(2);
   const [mode, setMode] = useState('default');
   const [learn, setLearn] = useState(true);
+  const [mitigation, setMitigation] = useState(false);
   const [items, setItems] = useState([]);
   const [stats, setStats] = useState(emptyStats);
   const [selected, setSelected] = useState(null);
@@ -66,7 +67,7 @@ export default function LiveMonitor() {
     if (busy.current) return;
     busy.current = true;
     try {
-      const data = await postJson('/live/next', { count, attack_mode: mode, learn });
+      const data = await postJson('/live/next', { count, attack_mode: mode, learn, mitigation });
       setItems(prev => [...data.results.slice().reverse(), ...prev].slice(0, KEEP));
       setStats(prev => data.results.reduce(accumulate, prev));
       setStatus(s => (s ? { ...s, cursor: data.cursor, policy_updates: data.policy_updates } : s));
@@ -79,7 +80,7 @@ export default function LiveMonitor() {
     } finally {
       busy.current = false;
     }
-  }, [mode, learn]);
+  }, [mode, learn, mitigation]);
 
   useEffect(() => {
     if (!running) return undefined;
@@ -133,6 +134,7 @@ export default function LiveMonitor() {
         <label>Speed<select value={speed} onChange={e => setSpeed(Number(e.target.value))}>{[1, 2, 5, 10, 20].map(v => <option key={v} value={v}>{v} flows/s</option>)}</select></label>
         <label>ATT&amp;CK mode<select value={mode} onChange={e => setMode(e.target.value)}>{Object.entries(MODES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label className="check-label"><input type="checkbox" checked={learn} onChange={e => setLearn(e.target.checked)} /> Simulated analyst feedback (policy learns)</label>
+        <label className="check-label"><input type="checkbox" checked={mitigation} onChange={e => setMitigation(e.target.checked)} /> Mitigation playbook (amendment 16)</label>
         <button className="secondary-button" onClick={reset}><RotateCcw size={13} /> Reset</button>
         <span className="cursor-tag">flow {status?.cursor ?? 0} / {status?.total ?? 0} · policy updates {status?.policy_updates ?? 0} · reports: template</span>
       </div>

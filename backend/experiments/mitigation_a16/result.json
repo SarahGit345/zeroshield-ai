@@ -1,0 +1,962 @@
+{
+  "stream": "replay_stream_share10_seed6.jsonl",
+  "stream_sha256": "950d1b958e9fb0a87d0bb742e666b6fe6516d2010a6056e5d27a1de67d6f018a",
+  "flagged_alerts": 2161,
+  "attack_version": "20.1",
+  "playbook_version": "mitigation-playbook-v1",
+  "gate": "gate-3x",
+  "guarded_variant": "g1-scan-only",
+  "threshold": 0.06141921002417763,
+  "methods": {
+    "TF-IDF only": {
+      "per_family": {
+        "DDoS": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 29,
+            "rate": 0.6744186046511628,
+            "wilson95": [
+              0.5251593250655096,
+              0.7950688481822018
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 1,
+            "rate": 0.023255813953488372,
+            "wilson95": [
+              0.004116981177419916,
+              0.12059267861216881
+            ]
+          },
+          "nothing": {
+            "count": 13,
+            "rate": 0.3023255813953488,
+            "wilson95": [
+              0.18601827946182875,
+              0.4510564575240983
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              29
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              29
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              13
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              13
+            ]
+          ]
+        },
+        "DoS": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 8,
+            "rate": 0.18604651162790697,
+            "wilson95": [
+              0.09741635580105981,
+              0.3261729323530596
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 4,
+            "rate": 0.09302325581395349,
+            "wilson95": [
+              0.036771045103346514,
+              0.21602988398532677
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "nothing": {
+            "count": 31,
+            "rate": 0.7209302325581395,
+            "wilson95": [
+              0.5730868709987059,
+              0.8325354817817284
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              8
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              8
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              6
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              6
+            ]
+          ]
+        },
+        "Mirai": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 22,
+            "rate": 0.5116279069767442,
+            "wilson95": [
+              0.36752063766074083,
+              0.65382790722244
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 1,
+            "rate": 0.023255813953488372,
+            "wilson95": [
+              0.004116981177419916,
+              0.12059267861216881
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 5,
+            "rate": 0.11627906976744186,
+            "wilson95": [
+              0.050703529948620846,
+              0.24479448890641395
+            ]
+          },
+          "nothing": {
+            "count": 15,
+            "rate": 0.3488372093023256,
+            "wilson95": [
+              0.22418398748963103,
+              0.49828492902901905
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              22
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              22
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              18
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              18
+            ]
+          ]
+        },
+        "Recon": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 36,
+            "rate": 0.8372093023255814,
+            "wilson95": [
+              0.7002730466408176,
+              0.9188347549714246
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 1,
+            "rate": 0.023255813953488372,
+            "wilson95": [
+              0.004116981177419916,
+              0.12059267861216881
+            ]
+          },
+          "nothing": {
+            "count": 6,
+            "rate": 0.13953488372093023,
+            "wilson95": [
+              0.06555634267713947,
+              0.27263876594425684
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              30
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              30
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              22
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              22
+            ]
+          ]
+        },
+        "Brute Force": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 12,
+            "rate": 0.27906976744186046,
+            "wilson95": [
+              0.16746451821827155,
+              0.4269131290012939
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 16,
+            "rate": 0.37209302325581395,
+            "wilson95": [
+              0.2437613889377433,
+              0.5214046173472683
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 4,
+            "rate": 0.09302325581395349,
+            "wilson95": [
+              0.036771045103346514,
+              0.21602988398532677
+            ]
+          },
+          "nothing": {
+            "count": 11,
+            "rate": 0.2558139534883721,
+            "wilson95": [
+              0.14929365877065542,
+              0.40238689868254857
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              27
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              27
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              12
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              12
+            ]
+          ]
+        },
+        "Spoofing": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 33,
+            "rate": 0.7674418604651163,
+            "wilson95": [
+              0.6225519170056059,
+              0.8684646153075517
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 6,
+            "rate": 0.13953488372093023,
+            "wilson95": [
+              0.06555634267713947,
+              0.27263876594425684
+            ]
+          },
+          "nothing": {
+            "count": 4,
+            "rate": 0.09302325581395349,
+            "wilson95": [
+              0.036771045103346514,
+              0.21602988398532677
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              33
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              33
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              27
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              27
+            ]
+          ]
+        },
+        "Web-Based": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 24,
+            "rate": 0.5581395348837209,
+            "wilson95": [
+              0.4110735806551172,
+              0.6956691437607866
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 1,
+            "rate": 0.023255813953488372,
+            "wilson95": [
+              0.004116981177419916,
+              0.12059267861216881
+            ]
+          },
+          "nothing": {
+            "count": 18,
+            "rate": 0.4186046511627907,
+            "wilson95": [
+              0.28384334337485234,
+              0.5667168424428823
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              23
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              23
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              11
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              11
+            ]
+          ]
+        },
+        "Benign": {
+          "alerts": 1860,
+          "concrete": {
+            "count": 1424,
+            "rate": 0.7655913978494624,
+            "wilson95": [
+              0.7458036435002533,
+              0.7842843210563915
+            ]
+          },
+          "auto_containment": {
+            "count": 1262,
+            "rate": 0.678494623655914,
+            "wilson95": [
+              0.656919479839057,
+              0.6993339700249228
+            ]
+          },
+          "no_step": {
+            "count": 419,
+            "rate": 0.2252688172043011,
+            "wilson95": [
+              0.20686053756622078,
+              0.24480960436000299
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              1262
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              1262
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              698
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              698
+            ]
+          ]
+        }
+      },
+      "concrete_steps": 5289,
+      "concrete_steps_linked_in_attack": 5289,
+      "dropped_by_consistency_gate": {}
+    },
+    "TF-IDF + guarded mapping + v2 filter + score gate": {
+      "per_family": {
+        "DDoS": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 29,
+            "rate": 0.6744186046511628,
+            "wilson95": [
+              0.5251593250655096,
+              0.7950688481822018
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 1,
+            "rate": 0.023255813953488372,
+            "wilson95": [
+              0.004116981177419916,
+              0.12059267861216881
+            ]
+          },
+          "nothing": {
+            "count": 13,
+            "rate": 0.3023255813953488,
+            "wilson95": [
+              0.18601827946182875,
+              0.4510564575240983
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              29
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              29
+            ],
+            [
+              "IPS_BLOCK_SCAN_SOURCE",
+              9
+            ],
+            [
+              "QUARANTINE_DEVICE_SEGMENT",
+              9
+            ]
+          ]
+        },
+        "DoS": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 8,
+            "rate": 0.18604651162790697,
+            "wilson95": [
+              0.09741635580105981,
+              0.3261729323530596
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "nothing": {
+            "count": 35,
+            "rate": 0.813953488372093,
+            "wilson95": [
+              0.6738270676469403,
+              0.9025836441989402
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              8
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              8
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              1
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              1
+            ]
+          ]
+        },
+        "Mirai": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 22,
+            "rate": 0.5116279069767442,
+            "wilson95": [
+              0.36752063766074083,
+              0.65382790722244
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "nothing": {
+            "count": 21,
+            "rate": 0.4883720930232558,
+            "wilson95": [
+              0.34617209277756006,
+              0.6324793623392592
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              22
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              22
+            ]
+          ]
+        },
+        "Recon": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 18,
+            "rate": 0.4186046511627907,
+            "wilson95": [
+              0.28384334337485234,
+              0.5667168424428823
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 7,
+            "rate": 0.16279069767441862,
+            "wilson95": [
+              0.08116524502857547,
+              0.2997269533591824
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 2,
+            "rate": 0.046511627906976744,
+            "wilson95": [
+              0.01284899031731969,
+              0.15455775923863058
+            ]
+          },
+          "nothing": {
+            "count": 16,
+            "rate": 0.37209302325581395,
+            "wilson95": [
+              0.2437613889377433,
+              0.5214046173472683
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              22
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              22
+            ],
+            [
+              "IPS_BLOCK_SCAN_SOURCE",
+              18
+            ],
+            [
+              "QUARANTINE_DEVICE_SEGMENT",
+              18
+            ]
+          ]
+        },
+        "Brute Force": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 3,
+            "rate": 0.06976744186046512,
+            "wilson95": [
+              0.024011153791962503,
+              0.1860926855303493
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 11,
+            "rate": 0.2558139534883721,
+            "wilson95": [
+              0.14929365877065542,
+              0.40238689868254857
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 3,
+            "rate": 0.06976744186046512,
+            "wilson95": [
+              0.024011153791962503,
+              0.1860926855303493
+            ]
+          },
+          "nothing": {
+            "count": 26,
+            "rate": 0.6046511627906976,
+            "wilson95": [
+              0.4557879659331909,
+              0.7363489380154359
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              14
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              14
+            ],
+            [
+              "IPS_BLOCK_SCAN_SOURCE",
+              12
+            ],
+            [
+              "QUARANTINE_DEVICE_SEGMENT",
+              12
+            ]
+          ]
+        },
+        "Spoofing": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 16,
+            "rate": 0.37209302325581395,
+            "wilson95": [
+              0.2437613889377433,
+              0.5214046173472683
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 4,
+            "rate": 0.09302325581395349,
+            "wilson95": [
+              0.036771045103346514,
+              0.21602988398532677
+            ]
+          },
+          "nothing": {
+            "count": 23,
+            "rate": 0.5348837209302325,
+            "wilson95": [
+              0.3891538972887278,
+              0.6748917373608144
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              16
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              16
+            ],
+            [
+              "LOCK_TARGET_ACCOUNT_TEMPORARY",
+              6
+            ],
+            [
+              "FORCE_CREDENTIAL_RESET",
+              6
+            ]
+          ]
+        },
+        "Web-Based": {
+          "alerts": 43,
+          "relevant_step": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "irrelevant_steps_only": {
+            "count": 13,
+            "rate": 0.3023255813953488,
+            "wilson95": [
+              0.18601827946182875,
+              0.4510564575240983
+            ]
+          },
+          "evidence_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "reference_only": {
+            "count": 0,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "nothing": {
+            "count": 30,
+            "rate": 0.6976744186046512,
+            "wilson95": [
+              0.5489435424759018,
+              0.8139817205381712
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              13
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              13
+            ],
+            [
+              "IPS_BLOCK_SCAN_SOURCE",
+              4
+            ],
+            [
+              "QUARANTINE_DEVICE_SEGMENT",
+              4
+            ]
+          ]
+        },
+        "Benign": {
+          "alerts": 1860,
+          "concrete": {
+            "count": 356,
+            "rate": 0.1913978494623656,
+            "wilson95": [
+              0.17416234223407434,
+              0.20990548842277978
+            ]
+          },
+          "auto_containment": {
+            "count": 355,
+            "rate": 0.19086021505376344,
+            "wilson95": [
+              0.17364493828619781,
+              0.20934983981082503
+            ]
+          },
+          "no_step": {
+            "count": 1504,
+            "rate": 0.8086021505376344,
+            "wilson95": [
+              0.7900945115772201,
+              0.8258376577659257
+            ]
+          },
+          "top_steps": [
+            [
+              "RATE_LIMIT_SOURCE",
+              348
+            ],
+            [
+              "BLOCK_SOURCE_TEMPORARY",
+              348
+            ],
+            [
+              "QUARANTINE_DEVICE_SEGMENT",
+              118
+            ],
+            [
+              "IPS_BLOCK_SCAN_SOURCE",
+              107
+            ]
+          ]
+        }
+      },
+      "concrete_steps": 1444,
+      "concrete_steps_linked_in_attack": 1444,
+      "dropped_by_consistency_gate": {}
+    }
+  }
+}

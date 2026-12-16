@@ -5,12 +5,12 @@ Pipeline: Deep SVDD detector -> occlusion XAI -> MITRE ATT&CK retrieval -> LLM r
 Everything is a simulated prototype. No real network or host action is ever executed. Be honest in every claim; this is graded work.
 
 ## Start here
-- Branch `stage10-evaluation` (identical to `main` as of 2026-11-15). `pip install -r backend/requirements.txt`, then `cd backend; python -m unittest discover -s tests` (215 tests, all OK).
-- Read `README_STAGE10.md`, `docs/stage10-evaluation-plan.md` (amendments 1 to 9), `docs/stage10-results.md`, `docs/stage10-llm-verification.md`, `docs/mitre-retrieval-evaluation.md`, `docs/ablation-amendment9.md`.
+- Branch `stage10-evaluation` (identical to `main` as of 2026-11-15). `pip install -r backend/requirements.txt`, then `cd backend; python -m unittest discover -s tests` (242 tests, all OK).
+- Read `README_STAGE10.md`, `docs/stage10-evaluation-plan.md` (amendments 1 to 9), `docs/stage10-results.md`, `docs/stage10-llm-verification.md`, `docs/mitre-retrieval-evaluation.md`, `docs/ablation-amendment9.md`, `docs/stage10-mitigation.md`.
 - Task guides: `docs/teammate-guide-amendment-7.md` (ATT&CK mapping), `docs/teammate-guide-ablation.md` (LLM and ATT&CK ablations), `docs/review-guide-2026-11-14.md` (reviewing the 2026-11-14 work).
 
 ## Repo map
-- `backend/main.py` FastAPI. `backend/services/`: `model_service.py` (detector + occlusion XAI), `mitre_service.py` (behaviour retrieval), `technique_plausibility.py` (rules v1/v2), `llm_service.py` (Ollama qwen3:8b if `ZEROSHIELD_LLM_PROVIDER=ollama`, OpenAI if `OPENAI_API_KEY`, else a labelled template), `verification_service.py` (11 rule checks), `bandit_service.py` (LinUCB, reward tables, SQLite ledger).
+- `backend/main.py` FastAPI. `backend/services/`: `model_service.py` (detector + occlusion XAI), `mitre_service.py` (behaviour retrieval), `technique_plausibility.py` (rules v1/v2), `llm_service.py` (Ollama qwen3:8b if `ZEROSHIELD_LLM_PROVIDER=ollama`, OpenAI if `OPENAI_API_KEY`, else a labelled template), `verification_service.py` (11 rule checks), `bandit_service.py` (LinUCB, reward tables, SQLite ledger), `mitigation_service.py` (amendment 16 playbook + allowlist, off by default; ATT&CK v20.1 links in `backend/data/attack_mitigations.json`).
 - Experiments: `build_replay_stream.py`, `run_replay_study.py`, `measure_llm_verification.py`, `evaluate_retrieval.py`, `analyze_tradeoffs.py`, `evaluate_plausibility*.py`, `ablate_policy_xai.py`, `e2e_check.py`.
 - `model_training/outputs/Deep_SVDD_Tuned.pt` is the active detector (43 features, hidden [128, 64], latent 16, threshold 0.06141921002417763 = 95th percentile of benign scores).
 - `LLM/` is legacy; do not use its outputs for results. `frontend/` is the React + Vite dashboard.
@@ -29,11 +29,12 @@ Everything is a simulated prototype. No real network or host action is ever exec
 - Score gate (amendment 15, gate-3x on guarded mapping, off by default), S10c once: +0.2355 [+0.2208, +0.2489]; benign clean 28% -> 79%; Brute Force relevant context 9/43 -> 0.
 - Benign-median occlusion (amendment 14): pre-stated rule NO; SHAP top-1 agreement 8.4% -> 15.5%.
 - Blind human check (32 reports, one independent reviewer): 10 supported, 20 partly (ATT&CK not established), 2 not; verifier caught 1 of the 2 (misses value-direction claims).
+- Mitigation playbook (amendment 16, off by default, S10d once, playbook applied as if containment chosen): relevant step for DDoS 67%, Mirai 51%, DoS 19%, Brute Force 28% (gated 7%), Recon 0% (gated 42%), Spoofing and Web-Based 0%. Flagged benign alerts given a containment step: 76.6% with TF-IDF, 19.1% gated. All steps ATT&CK-linked; nothing irreversible or approval-only ever runs without approval. Effectiveness not measured. S10d had only 1,860 unused flagged benign rows left (share 13.9%).
 - Live monitor (`/api/live/*`, dashboard "Live Monitor"): replays real recorded flows from `backend/data/live_demo_flows.csv` (gitignored; `python build_live_demo.py`), separate demo ledger; per-family flagged share matches full-data rates.
 
 ## Rules
 - Write or amend `docs/stage10-evaluation-plan.md` and commit it before running anything new. Run each confirmatory experiment once; say how many times you looked.
-- Do not tune on held-out data. S10b (both snapshots) and S10c are used up; any new test needs a fresh stream (seed 6 or later, excluding all earlier streams).
+- Do not tune on held-out data. S10b (both snapshots), S10c and S10d are used up; any new test needs a fresh stream (seed 7 or later, excluding all earlier streams); few flagged benign rows remain unused.
 - Never put labels, outcomes or rewards in the policy context or an LLM prompt (tests enforce the policy side). Labels are read only after an action is chosen.
 - New features stay off by default; `backend/main.py` behaviour changes only by a separate decision.
 - Never fabricate asset criticality, analyst history or costs. If simulated, say so everywhere it appears.
