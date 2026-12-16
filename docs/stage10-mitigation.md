@@ -69,3 +69,9 @@ python evaluate_mitigation.py                                          # refuses
 ```
 
 `enterprise-attack-20.1.json` is byte-identical to the file used here (same SHA-256). The unversioned `enterprise-attack.json` changes with each ATT&CK release.
+
+## Checks after the run (2026-12-17)
+
+- **scikit-learn version.** The ATT&CK candidates for all 2,161 flagged S10d alerts were recomputed with scikit-learn 1.7.2 (the pinned version, in a separate environment) and compared with 1.6.1 (used for the run): identical lists for 2,161 of 2,161 alerts in both modes. The version warning above did not change any result. Only candidate lists were compared; no label or metric was looked at again.
+- **Counts add up.** Every attack family's five classes sum to 43. Benign, TF-IDF only: 1,424 with a containment step + 419 with no step + 17 with only an evidence step (packet capture or watchlist) = 1,860. Gated: 356 + 1,504 + 0 = 1,860.
+- **No flagged benign rows are left unused.** S10d took the last 1,860 of the 10,989 flagged benign rows in the original snapshot. A later confirmatory test that needs false positives cannot get a fresh, unseen set from these files.
