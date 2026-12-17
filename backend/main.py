@@ -94,14 +94,20 @@ def mitigation_enabled() -> bool:
     return os.getenv("ZEROSHIELD_MITIGATION_PLAYBOOK", "0").strip() == "1"
 
 
-def mitigation_playbook(result: dict, mapping: dict, bandit_record: dict) -> dict:
+def mitigation_auto_gate_enabled() -> bool:
+    """Amendment 17 score gate on automatic steps: off unless ZEROSHIELD_MITIGATION_AUTO_GATE=1."""
+    return os.getenv("ZEROSHIELD_MITIGATION_AUTO_GATE", "0").strip() == "1"
+
+
+def mitigation_playbook(result: dict, mapping: dict, bandit_record: dict, attack_mode: str = "default") -> dict:
     """Simulated ATT&CK-linked steps for the action already chosen. Reads no label; changes no ledger record."""
     from services import mitigation_service as ms
     try:
         if "attack_mitigations" not in services:
             services["attack_mitigations"] = ms.load_attack_mitigations()
-        return ms.build_playbook(result, mapping, bandit_record, services["attack_mitigations"])
-    except (OSError, ValueError) as exc:
+        gate = ms.frozen_auto_gate(attack_mode) if mitigation_auto_gate_enabled() else None
+        return ms.build_playbook(result, mapping, bandit_record, services["attack_mitigations"], auto_gate=gate)
+    except (OSError, ValueError, RuntimeError) as exc:
         logging.exception("Mitigation playbook unavailable")
         return {"playbook_version": ms.PLAYBOOK_VERSION, "status": "UNAVAILABLE", "simulated": True,
                 "steps": [], "reference_mitigations": [], "message": f"Mitigation playbook unavailable: {exc}"}
@@ -149,7 +155,7 @@ def analyze(features: dict[str, float], label: str | None = None, *, bandit=None
         result.update(alert_id=alert_id, attack_family=label, mitre=mapping, reasoning=reasoning,
                       verification=verification, bandit=bandit_record)
         if mitigation is True or (mitigation is None and mitigation_enabled()):
-            result["mitigation"] = mitigation_playbook(result, mapping, bandit_record)
+            result["mitigation"] = mitigation_playbook(result, mapping, bandit_record, attack_mode)
         return result
     except HTTPException:
         raise

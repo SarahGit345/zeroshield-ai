@@ -182,6 +182,94 @@ class EvaluationLogicTests(unittest.TestCase):
                                                    "methods": out}))
 
 
+class AutoGateTests(unittest.TestCase):
+    """Amendment 17: score gate on automatic containment steps (off unless a gate is passed)."""
+    LOW = {"detected": True, "anomaly_score": 0.15, "threshold": 0.1}    # 1.5 x threshold
+    HIGH = {"detected": True, "anomaly_score": 0.60, "threshold": 0.1}   # 6 x threshold
+
+    def gated(self, action, alert, *ids, k=3.0):
+        return ms.build_playbook(alert, ctx(*ids), {"selected_action": action}, DATA, now=NOW, auto_gate=k)
+
+    def statuses(self, pb):
+        return {s["action"]: s["status"] for s in pb["steps"]}
+
+    def test_without_gate_behaviour_and_version_are_amendment_16(self):
+        pb = ms.build_playbook(self.LOW, ctx("T1498"), {"selected_action": "AUTO_REMEDIATE"}, DATA, now=NOW)
+        self.assertEqual(pb["playbook_version"], ms.PLAYBOOK_VERSION)
+        self.assertNotIn("auto_gate", pb)
+        self.assertEqual(self.statuses(pb)["RATE_LIMIT_SOURCE"], "SIMULATED_EXECUTED")
+
+    def test_low_score_holds_automatic_containment_but_not_evidence(self):
+        pb = self.gated("AUTO_REMEDIATE", self.LOW, "T1498", "T1595")
+        st = self.statuses(pb)
+        self.assertEqual(st["RATE_LIMIT_SOURCE"], "PENDING_APPROVAL")
+        self.assertEqual(st["ADD_SOURCE_TO_WATCHLIST"], "SIMULATED_EXECUTED")
+        held = [s["action"] for s in pb["steps"] if s.get("held_by_score_gate")]
+        self.assertEqual(held, ["RATE_LIMIT_SOURCE"])
+        self.assertIsNone(next(s for s in pb["steps"] if s["action"] == "RATE_LIMIT_SOURCE")["expires_at"])
+        self.assertEqual(pb["playbook_version"], f"{ms.PLAYBOOK_VERSION}+autogate-3x")
+        self.assertAlmostEqual(pb["auto_gate"]["minimum_score"], 0.3)
+
+    def test_high_score_runs_as_before(self):
+        st = self.statuses(self.gated("AUTO_REMEDIATE", self.HIGH, "T1498", "T1046"))
+        self.assertEqual(st["RATE_LIMIT_SOURCE"], "SIMULATED_EXECUTED")
+        self.assertEqual(st["IPS_BLOCK_SCAN_SOURCE"], "SIMULATED_EXECUTED")
+        self.assertEqual(st["BLOCK_SOURCE_TEMPORARY"], "PENDING_APPROVAL")
+
+    def test_gate_only_changes_auto_remediate(self):
+        for action in ("CONFIRM_TO_ACT", "HUMAN_REVIEW", "MONITOR_ONLY"):
+            self.assertEqual(self.gated(action, self.LOW, "T1498", "T1595")["steps"],
+                             [{k: v for k, v in s.items()} for s in
+                              ms.build_playbook(self.LOW, ctx("T1498", "T1595"), {"selected_action": action},
+                                                DATA, now=NOW)["steps"]])
+
+    def test_gate_boundary_is_inclusive(self):
+        self.assertTrue(ms.passes_auto_gate(0.3, 0.1, 3.0 - 1e-12))
+        self.assertTrue(ms.passes_auto_gate(0.2, 0.1, 2.0))
+        self.assertFalse(ms.passes_auto_gate(0.19, 0.1, 2.0))
+        self.assertTrue(ms.passes_auto_gate(0.0, 0.1, None))
+
+    def test_frozen_values_are_from_the_prestated_grid(self):
+        for mode, k in ms.AUTO_GATE_FROZEN.items():
+            if k is not None:
+                self.assertIn(k, ms.AUTO_GATES)
+        with patch.dict(ms.AUTO_GATE_FROZEN, {"default": 2.0, "gated": 5.0}):
+            self.assertEqual(ms.frozen_auto_gate("guarded"), 2.0)   # guarded was not tuned: uses default
+            self.assertEqual(ms.frozen_auto_gate("gated"), 5.0)
+        with patch.dict(ms.AUTO_GATE_FROZEN, {"default": None, "gated": None}):
+            with self.assertRaises(RuntimeError):
+                ms.frozen_auto_gate()
+
+    def test_evaluation_logic(self):
+        import evaluate_mitigation_gate as eg
+        tf = eg.MODES["default"]
+        def row(fam, score, cands, relevant=()):
+            return {"family": fam, "score": score, "relevant": list(relevant), "candidates": {tf: list(cands)}}
+        flags = [eg.row_flags(r, tf, DATA) for r in (
+            row("DDoS", 0.5, ["T1498"], ["T1498"]),        # relevant auto step, high score
+            row("DDoS", 0.15, ["T1498"], ["T1498"]),       # relevant auto step, low score
+            row("Brute Force", 0.5, ["T1110"], ["T1110"]), # relevant step, but none automatic
+            row("Benign", 0.15, ["T1498"]),                # false alarm with automatic step, low score
+            row("Benign", 0.5, ["T1499"]),                 # false alarm with automatic step, high score
+            row("Benign", 0.5, ["T1595"]))]                # evidence only: not containment
+        k1, k3 = eg.summarise(flags, 1.0, 0.1), eg.summarise(flags, 3.0, 0.1)
+        self.assertEqual((k1["per_family"]["DDoS"]["auto"], k3["per_family"]["DDoS"]["auto"]), (2, 1))
+        self.assertEqual(k1["per_family"]["Brute Force"]["auto"], 0)
+        self.assertEqual(k1["per_family"]["Brute Force"]["relevant_step"], 1)
+        self.assertEqual((k1["per_family"]["Benign"]["auto"], k3["per_family"]["Benign"]["auto"]), (2, 1))
+        self.assertAlmostEqual(k1["J"], (1.0 + 0.0) / 2 - 2 / 3)
+        self.assertAlmostEqual(k3["J"], (0.5 + 0.0) / 2 - 1 / 3)
+        fake = {"streams": {"a": {m: {str(k): {"J": {1.0: 0.1, 2.0: 0.3, 3.0: 0.3}.get(k, 0.0)} for k in ms.AUTO_GATES}
+                                  for m in eg.MODES}}}
+        self.assertEqual(eg.select(fake)["default"]["k"], 3.0)   # tie goes to the larger k
+
+    def test_check_refuses_before_freeze(self):
+        import evaluate_mitigation_gate as eg
+        with patch.dict(ms.AUTO_GATE_FROZEN, {"default": None, "gated": None}):
+            with tempfile.TemporaryDirectory() as tmp, self.assertRaises(SystemExit):
+                eg.check(Path(tmp))
+
+
 class _StubDetector:
     loaded = False
     def __init__(self, *_a, **_k): self.features = []
@@ -238,6 +326,20 @@ class ApiWiringTests(unittest.TestCase):
         r = self.run_analyze(mitigation=True)
         stored = main.services["bandit"].get_alert(r["alert_id"])
         self.assertNotIn("mitigation", str(stored.keys()))
+
+    def test_auto_gate_env_flag(self):
+        # detector score 0.5, threshold 0.1: 5 x threshold
+        with patch.dict(os.environ, {"ZEROSHIELD_MITIGATION_PLAYBOOK": "1"}):
+            os.environ.pop("ZEROSHIELD_MITIGATION_AUTO_GATE", None)
+            self.assertNotIn("auto_gate", self.run_analyze()["mitigation"])
+            with patch.dict(os.environ, {"ZEROSHIELD_MITIGATION_AUTO_GATE": "1"}), \
+                    patch.dict(ms.AUTO_GATE_FROZEN, {"default": 10.0, "gated": 10.0}):
+                pb = self.run_analyze()["mitigation"]
+                self.assertEqual(pb["auto_gate"]["k"], 10.0)
+                self.assertTrue(all(s["status"] != "SIMULATED_EXECUTED" for s in pb["steps"] if s["kind"] != "evidence"))
+            with patch.dict(os.environ, {"ZEROSHIELD_MITIGATION_AUTO_GATE": "1"}), \
+                    patch.dict(ms.AUTO_GATE_FROZEN, {"default": None, "gated": None}):
+                self.assertEqual(self.run_analyze()["mitigation"]["status"], "UNAVAILABLE")
 
 
 if __name__ == "__main__":

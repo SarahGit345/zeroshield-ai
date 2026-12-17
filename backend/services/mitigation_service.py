@@ -60,6 +60,24 @@ TECHNIQUE_STEPS = {
 }
 
 POLICY_ACTIONS = ("AUTO_REMEDIATE", "CONFIRM_TO_ACT", "HUMAN_REVIEW", "MONITOR_ONLY")
+
+# Amendment 17 (exploratory): under AUTO_REMEDIATE, an automatic containment step runs only if the anomaly
+# score is at least k x threshold; otherwise it waits for approval. Off unless a gate is passed.
+AUTO_GATES = (1.0, 2.0, 3.0, 5.0, 10.0)
+# Per context mode; set in the freeze commit after tuning on S58, S10 and S30 only. 'guarded' was not tuned
+# and uses the 'default' value.
+AUTO_GATE_FROZEN = {"default": None, "gated": None}
+
+
+def frozen_auto_gate(attack_mode: str = "default") -> float:
+    gate = AUTO_GATE_FROZEN.get("gated" if attack_mode == "gated" else "default")
+    if gate is None:
+        raise RuntimeError("Amendment 17 auto gate is not frozen yet.")
+    return gate
+
+
+def passes_auto_gate(score, threshold, gate) -> bool:
+    return gate is None or float(score) >= float(gate) * float(threshold)
 SIMULATED_NOTE = "Simulated: no real network or host action is executed."
 TARGET_NOTE = "Dataset flows carry no addresses or account names; targets are descriptions, not identifiers."
 
@@ -99,12 +117,12 @@ def validate_step(step: dict) -> dict:
     return step
 
 
-def _status(action: str, entry: dict) -> str:
+def _status(action: str, entry: dict, score_ok: bool = True) -> str:
     if action == "HUMAN_REVIEW":
         return "RECOMMENDED_NOT_EXECUTED"
     if entry["kind"] == "evidence" and action in ("AUTO_REMEDIATE", "CONFIRM_TO_ACT"):
         return "SIMULATED_EXECUTED"
-    if action == "AUTO_REMEDIATE" and entry["auto"] and entry["reversible"] is True:
+    if action == "AUTO_REMEDIATE" and entry["auto"] and entry["reversible"] is True and score_ok:
         return "SIMULATED_EXECUTED"
     return "PENDING_APPROVAL"
 
@@ -131,11 +149,16 @@ def candidate_steps(technique_ids, data: dict) -> tuple[list[dict], list[dict], 
     return references, steps, dropped
 
 
-def build_playbook(alert: dict, mitre: dict, policy: dict, data: dict, now: datetime | None = None) -> dict:
-    """alert: detector result (needs 'detected'); mitre: ATT&CK context; policy: bandit/fallback record."""
+def build_playbook(alert: dict, mitre: dict, policy: dict, data: dict, now: datetime | None = None,
+                   auto_gate: float | None = None) -> dict:
+    """alert: detector result (needs 'detected'; with auto_gate also 'anomaly_score' and 'threshold');
+    mitre: ATT&CK context; policy: bandit/fallback record. auto_gate None keeps amendment 16 behaviour."""
     action = (policy or {}).get("selected_action")
-    base = {"playbook_version": PLAYBOOK_VERSION, "attack_version": data.get("attack_version"),
+    version = PLAYBOOK_VERSION if auto_gate is None else f"{PLAYBOOK_VERSION}+autogate-{auto_gate:g}x"
+    base = {"playbook_version": version, "attack_version": data.get("attack_version"),
             "policy_action": action, "simulated": True, "note": SIMULATED_NOTE, "target_note": TARGET_NOTE}
+    if auto_gate is not None:
+        base["auto_gate"] = {"k": auto_gate, "minimum_score": auto_gate * float(alert["threshold"])}
     if not alert.get("detected"):
         return {**base, "status": "NO_ALERT", "reference_mitigations": [], "steps": [], "dropped_steps": [],
                 "message": "No alert was raised, so no mitigation is proposed."}
@@ -145,16 +168,19 @@ def build_playbook(alert: dict, mitre: dict, policy: dict, data: dict, now: date
     references, candidates, dropped = candidate_steps(technique_ids, data)
     now = now or datetime.now(timezone.utc)
     steps = []
+    score_ok = auto_gate is None or passes_auto_gate(alert["anomaly_score"], alert["threshold"], auto_gate)
     if action != "MONITOR_ONLY":
         for item in candidates:
             entry = ALLOWLIST[item["action"]]
-            status = _status(action, entry)
+            status = _status(action, entry, score_ok)
             minutes = entry["minutes"]
             step = {**item, "description": entry["description"], "reversible": entry["reversible"],
                     "minutes": minutes, "requires_approval": not entry["auto"], "status": status,
                     "mitigation_name": data["mitigations"].get(item["mitigation"], {}).get("name") if item["mitigation"] else None,
                     "expires_at": (now + timedelta(minutes=minutes)).isoformat()
                     if status == "SIMULATED_EXECUTED" and minutes else None}
+            if _status(action, entry) != status:
+                step["held_by_score_gate"] = True
             steps.append(validate_step(step))
     if not technique_ids:
         status, message = "NO_ATTACK_CONTEXT", "No ATT&CK technique in this alert's context, so no mitigation can be linked."
