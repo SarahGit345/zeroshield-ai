@@ -30,6 +30,7 @@ Everything is a simulated prototype. No real network or host action is ever exec
 - Benign-median occlusion (amendment 14): pre-stated rule NO; SHAP top-1 agreement 8.4% -> 15.5%.
 - Blind human check (32 reports, one independent reviewer): 10 supported, 20 partly (ATT&CK not established), 2 not; verifier caught 1 of the 2 (misses value-direction claims).
 - Mitigation playbook (amendment 16, off by default, S10d once, playbook applied as if containment chosen): relevant step for DDoS 67%, Mirai 51%, DoS 19%, Brute Force 28% (gated 7%), Recon 0% (gated 42%), Spoofing and Web-Based 0%. Flagged benign alerts given a containment step: 76.6% with TF-IDF, 19.1% gated. All steps ATT&CK-linked; nothing irreversible or approval-only ever runs without approval. Effectiveness not measured. S10d had only 1,860 unused flagged benign rows left (share 13.9%).
+- Auto-step score gate (amendment 17, exploratory, off by default; k=10 tuned on S58/S10/S30, checked once on S10b/S10c/S10d, which earlier amendments used): flagged benign alerts auto-contained 68-70% -> 5.2-5.5% (TF-IDF), 18-20% -> 5.1-5.4% (gated); at most 1 attack alert per stream loses its automatic step. Held steps still wait for approval; analyst workload not measured.
 - Live monitor (`/api/live/*`, dashboard "Live Monitor"): replays real recorded flows from `backend/data/live_demo_flows.csv` (gitignored; `python build_live_demo.py`), separate demo ledger; per-family flagged share matches full-data rates.
 
 ## Rules

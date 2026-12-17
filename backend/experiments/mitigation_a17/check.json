@@ -1,0 +1,1151 @@
+{
+  "amendment": 17,
+  "kind": "exploratory check, streams not used for choosing k but used by earlier amendments",
+  "threshold": 0.06141921002417763,
+  "frozen": {
+    "default": 10.0,
+    "gated": 10.0
+  },
+  "streams": {
+    "S10b": {
+      "stream_sha256": "93fe6dab564504cdf4e49adb8345bbe660432d83b6081f57c3a1043d1ef0aa18",
+      "flagged_alerts": 3010,
+      "default": {
+        "1.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 7,
+              "relevant_step": 7,
+              "auto_rate": 0.16279069767441862,
+              "auto_wilson95": [
+                0.08116524502857547,
+                0.2997269533591824
+              ],
+              "relevant_step_rate": 0.16279069767441862
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 28,
+              "relevant_step": 28,
+              "auto_rate": 0.6511627906976745,
+              "auto_wilson95": [
+                0.501715070970981,
+                0.775816012510369
+              ],
+              "relevant_step_rate": 0.6511627906976745
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 13,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.3023255813953488
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 1885,
+              "relevant_step": 0,
+              "auto_rate": 0.695828719084533,
+              "auto_wilson95": [
+                0.6782369146056353,
+                0.7128659054042024
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": -0.48320413436692505
+        },
+        "10.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 28,
+              "relevant_step": 29,
+              "auto_rate": 0.6511627906976745,
+              "auto_wilson95": [
+                0.501715070970981,
+                0.775816012510369
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 7,
+              "relevant_step": 7,
+              "auto_rate": 0.16279069767441862,
+              "auto_wilson95": [
+                0.08116524502857547,
+                0.2997269533591824
+              ],
+              "relevant_step_rate": 0.16279069767441862
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 28,
+              "relevant_step": 28,
+              "auto_rate": 0.6511627906976745,
+              "auto_wilson95": [
+                0.501715070970981,
+                0.775816012510369
+              ],
+              "relevant_step_rate": 0.6511627906976745
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 13,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.3023255813953488
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 149,
+              "relevant_step": 0,
+              "auto_rate": 0.055001845699520116,
+              "auto_wilson95": [
+                0.0470296638393485,
+                0.06423433329192521
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.15430047988187523
+        }
+      },
+      "gated": {
+        "1.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 7,
+              "relevant_step": 7,
+              "auto_rate": 0.16279069767441862,
+              "auto_wilson95": [
+                0.08116524502857547,
+                0.2997269533591824
+              ],
+              "relevant_step_rate": 0.16279069767441862
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 28,
+              "relevant_step": 28,
+              "auto_rate": 0.6511627906976745,
+              "auto_wilson95": [
+                0.501715070970981,
+                0.775816012510369
+              ],
+              "relevant_step_rate": 0.6511627906976745
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 17,
+              "relevant_step": 17,
+              "auto_rate": 0.3953488372093023,
+              "auto_wilson95": [
+                0.263651061984564,
+                0.5442120340668091
+              ],
+              "relevant_step_rate": 0.3953488372093023
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 2,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.046511627906976744
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 495,
+              "relevant_step": 0,
+              "auto_rate": 0.18272425249169436,
+              "auto_wilson95": [
+                0.16862453053142834,
+                0.1977225499615868
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.08637873754152822
+        },
+        "10.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 28,
+              "relevant_step": 29,
+              "auto_rate": 0.6511627906976745,
+              "auto_wilson95": [
+                0.501715070970981,
+                0.775816012510369
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 7,
+              "relevant_step": 7,
+              "auto_rate": 0.16279069767441862,
+              "auto_wilson95": [
+                0.08116524502857547,
+                0.2997269533591824
+              ],
+              "relevant_step_rate": 0.16279069767441862
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 28,
+              "relevant_step": 28,
+              "auto_rate": 0.6511627906976745,
+              "auto_wilson95": [
+                0.501715070970981,
+                0.775816012510369
+              ],
+              "relevant_step_rate": 0.6511627906976745
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 17,
+              "relevant_step": 17,
+              "auto_rate": 0.3953488372093023,
+              "auto_wilson95": [
+                0.263651061984564,
+                0.5442120340668091
+              ],
+              "relevant_step_rate": 0.3953488372093023
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 2,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.046511627906976744
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 146,
+              "relevant_step": 0,
+              "auto_rate": 0.05389442598744924,
+              "auto_wilson95": [
+                0.04600530685801173,
+                0.06304698723833359
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.21188630490956073
+        }
+      }
+    },
+    "S10c": {
+      "stream_sha256": "97d0411bcd10f4f724ec8d8c91943d927ad8f212196eac2276b9cc5cb86531c5",
+      "flagged_alerts": 3010,
+      "default": {
+        "1.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 21,
+              "relevant_step": 21,
+              "auto_rate": 0.4883720930232558,
+              "auto_wilson95": [
+                0.34617209277756006,
+                0.6324793623392592
+              ],
+              "relevant_step_rate": 0.4883720930232558
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 9,
+              "relevant_step": 9,
+              "auto_rate": 0.20930232558139536,
+              "auto_wilson95": [
+                0.11422705997811458,
+                0.35205931794236645
+              ],
+              "relevant_step_rate": 0.20930232558139536
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 15,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.3488372093023256
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 1858,
+              "relevant_step": 0,
+              "auto_rate": 0.6858619416758952,
+              "auto_wilson95": [
+                0.6681295961249182,
+                0.703067896570564
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": -0.48984865263935035
+        },
+        "10.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 20,
+              "relevant_step": 21,
+              "auto_rate": 0.46511627906976744,
+              "auto_wilson95": [
+                0.3251082626391856,
+                0.6108461027112722
+              ],
+              "relevant_step_rate": 0.4883720930232558
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 9,
+              "relevant_step": 9,
+              "auto_rate": 0.20930232558139536,
+              "auto_wilson95": [
+                0.11422705997811458,
+                0.35205931794236645
+              ],
+              "relevant_step_rate": 0.20930232558139536
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 15,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.3488372093023256
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 144,
+              "relevant_step": 0,
+              "auto_rate": 0.053156146179401995,
+              "auto_wilson95": [
+                0.04532295180852194,
+                0.062254873597871116
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.1395348837209302
+        }
+      },
+      "gated": {
+        "1.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 21,
+              "relevant_step": 21,
+              "auto_rate": 0.4883720930232558,
+              "auto_wilson95": [
+                0.34617209277756006,
+                0.6324793623392592
+              ],
+              "relevant_step_rate": 0.4883720930232558
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 9,
+              "relevant_step": 9,
+              "auto_rate": 0.20930232558139536,
+              "auto_wilson95": [
+                0.11422705997811458,
+                0.35205931794236645
+              ],
+              "relevant_step_rate": 0.20930232558139536
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 16,
+              "relevant_step": 16,
+              "auto_rate": 0.37209302325581395,
+              "auto_wilson95": [
+                0.2437613889377433,
+                0.5214046173472683
+              ],
+              "relevant_step_rate": 0.37209302325581395
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 532,
+              "relevant_step": 0,
+              "auto_rate": 0.19638242894056848,
+              "auto_wilson95": [
+                0.18185692787474728,
+                0.21176782338238476
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.052787006275378356
+        },
+        "10.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 20,
+              "relevant_step": 21,
+              "auto_rate": 0.46511627906976744,
+              "auto_wilson95": [
+                0.3251082626391856,
+                0.6108461027112722
+              ],
+              "relevant_step_rate": 0.4883720930232558
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 9,
+              "relevant_step": 9,
+              "auto_rate": 0.20930232558139536,
+              "auto_wilson95": [
+                0.11422705997811458,
+                0.35205931794236645
+              ],
+              "relevant_step_rate": 0.20930232558139536
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 16,
+              "relevant_step": 16,
+              "auto_rate": 0.37209302325581395,
+              "auto_wilson95": [
+                0.2437613889377433,
+                0.5214046173472683
+              ],
+              "relevant_step_rate": 0.37209302325581395
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 2709,
+              "auto": 144,
+              "relevant_step": 0,
+              "auto_rate": 0.053156146179401995,
+              "auto_wilson95": [
+                0.04532295180852194,
+                0.062254873597871116
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.1926910299003322
+        }
+      }
+    },
+    "S10d": {
+      "stream_sha256": "950d1b958e9fb0a87d0bb742e666b6fe6516d2010a6056e5d27a1de67d6f018a",
+      "flagged_alerts": 2161,
+      "default": {
+        "1.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 8,
+              "relevant_step": 8,
+              "auto_rate": 0.18604651162790697,
+              "auto_wilson95": [
+                0.09741635580105981,
+                0.3261729323530596
+              ],
+              "relevant_step_rate": 0.18604651162790697
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 22,
+              "relevant_step": 22,
+              "auto_rate": 0.5116279069767442,
+              "auto_wilson95": [
+                0.36752063766074083,
+                0.65382790722244
+              ],
+              "relevant_step_rate": 0.5116279069767442
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 12,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.27906976744186046
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 1860,
+              "auto": 1262,
+              "relevant_step": 0,
+              "auto_rate": 0.678494623655914,
+              "auto_wilson95": [
+                0.656919479839057,
+                0.6993339700249228
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": -0.4824813346193691
+        },
+        "10.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 8,
+              "relevant_step": 8,
+              "auto_rate": 0.18604651162790697,
+              "auto_wilson95": [
+                0.09741635580105981,
+                0.3261729323530596
+              ],
+              "relevant_step_rate": 0.18604651162790697
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 22,
+              "relevant_step": 22,
+              "auto_rate": 0.5116279069767442,
+              "auto_wilson95": [
+                0.36752063766074083,
+                0.65382790722244
+              ],
+              "relevant_step_rate": 0.5116279069767442
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 12,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.27906976744186046
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 1860,
+              "auto": 97,
+              "relevant_step": 0,
+              "auto_rate": 0.0521505376344086,
+              "auto_wilson95": [
+                0.04293778321673211,
+                0.06320943444382443
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.14386275140213625
+        }
+      },
+      "gated": {
+        "1.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 8,
+              "relevant_step": 8,
+              "auto_rate": 0.18604651162790697,
+              "auto_wilson95": [
+                0.09741635580105981,
+                0.3261729323530596
+              ],
+              "relevant_step_rate": 0.18604651162790697
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 22,
+              "relevant_step": 22,
+              "auto_rate": 0.5116279069767442,
+              "auto_wilson95": [
+                0.36752063766074083,
+                0.65382790722244
+              ],
+              "relevant_step_rate": 0.5116279069767442
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 18,
+              "relevant_step": 18,
+              "auto_rate": 0.4186046511627907,
+              "auto_wilson95": [
+                0.28384334337485234,
+                0.5667168424428823
+              ],
+              "relevant_step_rate": 0.4186046511627907
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 3,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.06976744186046512
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 1860,
+              "auto": 355,
+              "relevant_step": 0,
+              "auto_rate": 0.19086021505376344,
+              "auto_wilson95": [
+                0.17364493828619781,
+                0.20934983981082503
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.06495373843460867
+        },
+        "10.0": {
+          "per_family": {
+            "DDoS": {
+              "alerts": 43,
+              "auto": 29,
+              "relevant_step": 29,
+              "auto_rate": 0.6744186046511628,
+              "auto_wilson95": [
+                0.5251593250655096,
+                0.7950688481822018
+              ],
+              "relevant_step_rate": 0.6744186046511628
+            },
+            "DoS": {
+              "alerts": 43,
+              "auto": 8,
+              "relevant_step": 8,
+              "auto_rate": 0.18604651162790697,
+              "auto_wilson95": [
+                0.09741635580105981,
+                0.3261729323530596
+              ],
+              "relevant_step_rate": 0.18604651162790697
+            },
+            "Mirai": {
+              "alerts": 43,
+              "auto": 22,
+              "relevant_step": 22,
+              "auto_rate": 0.5116279069767442,
+              "auto_wilson95": [
+                0.36752063766074083,
+                0.65382790722244
+              ],
+              "relevant_step_rate": 0.5116279069767442
+            },
+            "Recon": {
+              "alerts": 43,
+              "auto": 18,
+              "relevant_step": 18,
+              "auto_rate": 0.4186046511627907,
+              "auto_wilson95": [
+                0.28384334337485234,
+                0.5667168424428823
+              ],
+              "relevant_step_rate": 0.4186046511627907
+            },
+            "Brute Force": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 3,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.06976744186046512
+            },
+            "Spoofing": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Web-Based": {
+              "alerts": 43,
+              "auto": 0,
+              "relevant_step": 0,
+              "auto_rate": 0.0,
+              "auto_wilson95": [
+                0.0,
+                0.08201257002322722
+              ],
+              "relevant_step_rate": 0.0
+            },
+            "Benign": {
+              "alerts": 1860,
+              "auto": 95,
+              "relevant_step": 0,
+              "auto_rate": 0.051075268817204304,
+              "auto_wilson95": [
+                0.04196304787003698,
+                0.06203806467085705
+              ],
+              "relevant_step_rate": 0.0
+            }
+          },
+          "J": 0.2047386846711678
+        }
+      }
+    }
+  }
+}

@@ -75,3 +75,36 @@ python evaluate_mitigation.py                                          # refuses
 - **scikit-learn version.** The ATT&CK candidates for all 2,161 flagged S10d alerts were recomputed with scikit-learn 1.7.2 (the pinned version, in a separate environment) and compared with 1.6.1 (used for the run): identical lists for 2,161 of 2,161 alerts in both modes. The version warning above did not change any result. Only candidate lists were compared; no label or metric was looked at again.
 - **Counts add up.** Every attack family's five classes sum to 43. Benign, TF-IDF only: 1,424 with a containment step + 419 with no step + 17 with only an evidence step (packet capture or watchlist) = 1,860. Gated: 356 + 1,504 + 0 = 1,860.
 - **No flagged benign rows are left unused.** S10d took the last 1,860 of the 10,989 flagged benign rows in the original snapshot. A later confirmatory test that needs false positives cannot get a fresh, unseen set from these files.
+
+## Amendment 17 (2026-12-17, exploratory): score gate on automatic steps
+
+**Why.** With the live default context (TF-IDF), 67.8% of flagged benign alerts on S10d got a containment step that `AUTO_REMEDIATE` would run without approval (mostly `RATE_LIMIT_SOURCE`). Plan: `docs/stage10-evaluation-plan.md`, amendment 17, committed before any code or run.
+
+**What changes.** Only the action gate. Under `AUTO_REMEDIATE`, an automatic containment step runs (simulated) only if the anomaly score is at least k times the threshold (0.0614); otherwise it becomes `PENDING_APPROVAL` and is marked `held_by_score_gate`. The step is still shown, so an analyst can approve it. Evidence steps, the allowlist, the technique map and the consistency gate are unchanged. Off by default: `ZEROSHIELD_MITIGATION_AUTO_GATE=1` turns it on (with the playbook on); playbooks then carry version `mitigation-playbook-v1+autogate-10x`.
+
+**Method.**
+- Grid fixed in the plan: k = 1 (amendment 16), 2, 3, 5, 10.
+- Rule: highest mean J over the tuning streams, where J = mean over attack families of "relevant automatic step would run" minus the share of flagged benign alerts with any automatic containment step that would run. Ties go to the larger k.
+- Tuned on S58, S10 and S30 only (looked at once): k = 10 selected for both context modes ([tune.md](../backend/experiments/mitigation_a17/tune.md)). k = 10 is the edge of the grid; larger values were not tried.
+- Frozen in commit `e822f34`, then checked once on S10b, S10c and S10d ([check.md](../backend/experiments/mitigation_a17/check.md)). These streams were not used to choose k, but earlier amendments used them (S10d for amendment 16 at k = 1). No fresh flagged benign data exists, so **this is exploratory, not a confirmatory test**.
+
+**Check results** (every flagged alert treated as if `AUTO_REMEDIATE` were chosen; Wilson 95% intervals in check.md):
+
+| stream | context | benign auto-contained, k=1 | k=10 | attack alerts losing their automatic relevant step |
+|---|---|---|---|---|
+| S10b | TF-IDF | 69.6% | 5.5% | 1 of 43 DDoS |
+| S10c | TF-IDF | 68.6% | 5.3% | 1 of 43 DDoS |
+| S10d | TF-IDF | 67.8% | 5.2% | none |
+| S10b | gated | 18.3% | 5.4% | 1 of 43 DDoS |
+| S10c | gated | 19.6% | 5.3% | 1 of 43 DDoS |
+| S10d | gated | 19.1% | 5.1% | none |
+
+Attack families with an automatic relevant step at k = 10 (S10d, TF-IDF): DDoS 67%, Mirai 51%, DoS 19%; Recon 42% in the gated context. Brute Force, Spoofing and Web-Based have no automatic step at any k (their steps always need approval). S10d at k = 1 reproduces amendment 16 exactly.
+
+**What this shows and what it does not.**
+- Flood-looking false alarms mostly sit between 1x and 10x the threshold, while the attack alerts that get an automatic step almost all score above 10x. A score gate removes about 92% of automatic actions on false alarms (TF-IDF) at a cost of at most one attack alert per stream.
+- About 5% of flagged benign alerts still score above 10x and would still be rate-limited automatically.
+- Held steps are not removed: they wait for approval. Benign alerts that would be disrupted *if approved* are unchanged (76.6% TF-IDF, 19.1% gated on S10d). The gate shifts work from automatic action to analyst review; that analyst workload is not measured here.
+- k was tuned on streams that share the S10/S30/S58 sampling design; whether k = 10 transfers to other traffic is unknown. Effectiveness of the steps is still not measured, because nothing is executed.
+
+**Reproduce.** From `backend/`: `python evaluate_mitigation_gate.py --tune`, then `--check` (each refuses to run twice; delete `experiments/mitigation_a17/` to rerun).

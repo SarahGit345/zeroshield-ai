@@ -15,6 +15,7 @@ Branch: `stage10-evaluation` on https://github.com/SarahGit345/zeroshield-ai (a 
 | LLM verification (Ollama `qwen3:8b`): pilot 0 (1 alert) and smoke test (10 alerts) | done | `backend/experiments/llm_verification/*/summary.md` |
 | LLM verification main run (100 alerts) | done: 98 VERIFIED, 2 UNCERTAIN; gate removed 0 of 30 false positives | `docs/stage10-llm-verification.md` |
 | Mitigation playbook and action allowlist (amendment 16, simulated, off by default) | done: one-time evaluation on fresh stream S10d | `docs/stage10-mitigation.md` |
+| Score gate on automatic mitigation steps (amendment 17, exploratory, off by default) | done: tuned on S58/S10/S30, checked once on S10b/S10c/S10d | `docs/stage10-mitigation.md` |
 | Dashboard alert-detail view | done (Live Monitor, section 7 shows the playbook when enabled) | `frontend/src/components/AlertDetail.jsx` |
 | Simulated asset criticality (CLAUDE.md step 5) | not started | |
 
