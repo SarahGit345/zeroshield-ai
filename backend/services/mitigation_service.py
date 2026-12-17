@@ -66,7 +66,7 @@ POLICY_ACTIONS = ("AUTO_REMEDIATE", "CONFIRM_TO_ACT", "HUMAN_REVIEW", "MONITOR_O
 AUTO_GATES = (1.0, 2.0, 3.0, 5.0, 10.0)
 # Per context mode; set in the freeze commit after tuning on S58, S10 and S30 only. 'guarded' was not tuned
 # and uses the 'default' value.
-AUTO_GATE_FROZEN = {"default": None, "gated": None}
+AUTO_GATE_FROZEN = {"default": 10.0, "gated": 10.0}  # frozen after tuning (experiments/mitigation_a17/tune.md)
 
 
 def frozen_auto_gate(attack_mode: str = "default") -> float:
