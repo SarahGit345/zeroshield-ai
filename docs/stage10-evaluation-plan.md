@@ -309,3 +309,20 @@ Post hoc design; written and committed before any playbook code, before the eval
 - benign flagged alerts with any concrete step (disruption if approved) and with a step allowed without approval (would run under `AUTO_REMEDIATE`);
 - steps dropped by the consistency gate, and the most frequent steps per family.
 No success rule: nothing is selected from these numbers and the default stays off. Effectiveness of the steps cannot be measured here, because nothing is executed.
+
+## Amendment 17 (2026-12-17): score gate on automatic mitigation steps (exploratory)
+
+Post hoc and **exploratory**; written and committed before any code, tuning or new look at any stream. Motivation: amendment 16 on S10d found that with the live default context (TF-IDF), 67.8% of flagged benign alerts would get a containment step that `AUTO_REMEDIATE` runs without approval (mostly `RATE_LIMIT_SOURCE` on flood-looking false alarms). No fresh test data exists: S10d used the last unused flagged benign rows (docs/stage10-mitigation.md), so no result of this amendment is confirmatory.
+
+**Method.** Only the action gate changes; the allowlist, technique-to-step map, consistency gate and context modes stay as frozen in amendment 16. Under `AUTO_REMEDIATE`, a containment step allowed without approval runs (simulated) only if the alert's anomaly score is at least k times the deployed threshold (0.0614); otherwise it becomes `PENDING_APPROVAL`. Evidence steps, other actions and all other rules are unchanged. Variants fixed now, none other tried: k = 1 (amendment 16 behaviour), 2, 3, 5, 10. In the gated context mode (amendment 15, gate-3x) every technique already needs score >= 3x, so k <= 3 changes nothing there.
+
+**Metrics** (per context mode: TF-IDF only, and gated guarded mapping; as if `AUTO_REMEDIATE` were chosen for every flagged alert):
+- benign auto: share of flagged benign alerts with at least one containment step that would run without approval;
+- attack auto: per attack family, share of alerts with a containment step on a relevant technique (relevance as amendment 6) that would run without approval;
+- relevant step (as amendment 16), which k does not change, reported for completeness.
+
+**Tuning.** S58 (seed 1), S10 (seed 2), S30 (seed 3) only. Rule, per context mode: highest mean over the three streams of J(k) = (mean over attack families present of attack auto) - benign auto; ties go to the larger k. The selected k per mode is frozen in a commit before any other stream is read.
+
+**Check (once).** The frozen k per mode on S10b (seed 4), S10c (seed 5) and S10d (seed 6), each disjoint from the tuning streams, each read once for this amendment. These streams were used by earlier amendments (S10d for amendment 16 at k = 1), so this is a check on data not used for choosing k, not a fresh confirmatory test. Reported with Wilson 95% intervals, whatever the outcome. No success rule.
+
+**Defaults.** Off. `build_playbook` keeps amendment 16 behaviour unless given a gate; `/api/analyze` uses the frozen gate only when `ZEROSHIELD_MITIGATION_AUTO_GATE=1` (with the playbook on). Playbooks built with the gate carry version `mitigation-playbook-v1+autogate-<k>x`. Ledger, policy, context and rewards unchanged. Effectiveness of steps is still not measured, since nothing is executed.
